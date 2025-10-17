@@ -1,0 +1,29 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="#6366F1"/>
+  
+  <!-- Book Shape -->
+  <path d="M60 70 L60 140 L100 130 L140 140 L140 70 L100 80 Z" fill="white" opacity="0.9"/>
+  <line x1="100" y1="80" x2="100" y2="130" stroke="#6366F1" stroke-width="2"/>
+  
+  <!-- Link Chain Icon -->
+  <g transform="translate(85, 95)">
+    <!-- Left Link -->
+    <path d="M5 10 Q0 10 0 15 Q0 20 5 20 L10 20" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- Right Link -->
+    <path d="M20 10 Q25 10 25 15 Q25 20 20 20 L15 20" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- Center Connection -->
+    <line x1="10" y1="15" x2="15" y2="15" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Graduation Cap -->
+  <g transform="translate(100, 55)">
+    <polygon points="0,-15 -20,-8 0,-1 20,-8" fill="#FCD34D"/>
+    <rect x="-2" y="-1" width="4" height="12" fill="#FCD34D"/>
+    <circle cx="0" cy="11" r="3" fill="#FCD34D"/>
+    <line x1="0" y1="11" x2="8" y2="6" stroke="#FCD34D" stroke-width="1.5"/>
+  </g>
+  
+  <!-- Bottom Text -->
+  <text x="100" y="170" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle">TeachLink</text>
+</svg>

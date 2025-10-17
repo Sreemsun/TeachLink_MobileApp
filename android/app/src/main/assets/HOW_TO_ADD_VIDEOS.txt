@@ -1,0 +1,55 @@
+===============================================
+   HOW TO ADD YOUR OWN VIDEOS TO TeachLink
+===============================================
+
+STEP 1: COPY YOUR VIDEO FILES
+------------------------------
+Place your video files in these folders:
+
+📹 For Videos:    C:\Sreemsun\appp\TeachLink\android\app\src\main\assets\videos\
+📄 For PDFs:      C:\Sreemsun\appp\TeachLink\android\app\src\main\assets\documents\
+🖼️ For Images:    C:\Sreemsun\appp\TeachLink\android\app\src\main\assets\images\
+
+
+STEP 2: UPDATE DATABASE FILE
+-----------------------------
+Open: C:\Sreemsun\appp\TeachLink\src\database\database.js
+
+Find the "Insert sample video resources" section (around line 170)
+
+Add your videos like this:
+
+['Your Video Title', 'VIDEO', 'videos/your_video_name.mp4', 'FILE_SIZE', teacherId],
+
+Example:
+['Physics Tutorial', 'VIDEO', 'videos/physics_lesson.mp4', '125 MB', teacherId],
+
+
+STEP 3: REBUILD THE APP
+------------------------
+Run these commands in PowerShell:
+
+cd C:\Sreemsun\appp\TeachLink
+
+npx react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res
+
+cd android
+$env:JAVA_HOME="C:\Program Files\Microsoft\jdk-17.0.16.8-hotspot"
+.\gradlew.bat assembleDebug
+
+C:\Users\SREEMSUN\AppData\Local\Android\Sdk\platform-tools\adb.exe install -r ..\app\build\outputs\apk\debug\app-debug.apk
+
+
+STEP 4: DONE!
+-------------
+Your videos are now in the app! Open the Resources screen to see them.
+
+
+TIPS:
+-----
+- Keep video file sizes reasonable (under 100MB each)
+- Use common formats: MP4, AVI, MOV
+- Use simple filenames without spaces (use underscores instead)
+- The total APK size will increase with each video added
+
+===============================================
